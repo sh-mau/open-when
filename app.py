@@ -40,7 +40,7 @@ LETTERS = [
                 "You matter more to me than being right.",
         "images": ["images/angry1.jpg"],
         "video": None,
-        "audio": "audio/angrry1.mp3",
+        "audio": "audio/angry1.mp3",
     },
     {
         "title": "Open when you can't sleep",
