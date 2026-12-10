@@ -108,11 +108,20 @@ st.markdown(
 # ------------------------------------------------------------------
 # HELPERS
 # ------------------------------------------------------------------
+AUDIO_MIME = {
+    "mp3": "audio/mpeg",
+    "wav": "audio/wav",
+    "ogg": "audio/ogg",
+    "m4a": "audio/mp4",
+}
+
+
 def is_url(s: str) -> bool:
     return s.startswith("http://") or s.startswith("https://")
 
 
 def show_media(letter: dict):
+    # ---- images ----
     imgs = letter.get("images") or []
     if isinstance(imgs, str):
         imgs = [imgs]
@@ -122,6 +131,7 @@ def show_media(letter: dict):
         else:
             st.warning(f"Image not found: {img}")
 
+    # ---- video ----
     video = letter.get("video")
     if video:
         if is_url(video) or os.path.exists(video):
@@ -129,16 +139,12 @@ def show_media(letter: dict):
         else:
             st.warning(f"Video not found: {video}")
 
-        audio = letter.get("audio")
+    # ---- audio (this block is NOT inside the video block) ----
+    audio = letter.get("audio")
     if audio:
         if is_url(audio) or os.path.exists(audio):
             ext = audio.lower().rsplit(".", 1)[-1]
-            mime = {
-                "mp3": "audio/mpeg",
-                "wav": "audio/wav",
-                "ogg": "audio/ogg",
-                "m4a": "audio/mp4",
-            }.get(ext, "audio/mpeg")
+            mime = AUDIO_MIME.get(ext, "audio/mpeg")
             st.audio(audio, format=mime)
         else:
             st.warning(f"Audio not found: {audio}")
