@@ -129,10 +129,17 @@ def show_media(letter: dict):
         else:
             st.warning(f"Video not found: {video}")
 
-    audio = letter.get("audio")
+        audio = letter.get("audio")
     if audio:
         if is_url(audio) or os.path.exists(audio):
-            st.audio(audio)
+            ext = audio.lower().rsplit(".", 1)[-1]
+            mime = {
+                "mp3": "audio/mpeg",
+                "wav": "audio/wav",
+                "ogg": "audio/ogg",
+                "m4a": "audio/mp4",
+            }.get(ext, "audio/mpeg")
+            st.audio(audio, format=mime)
         else:
             st.warning(f"Audio not found: {audio}")
 
